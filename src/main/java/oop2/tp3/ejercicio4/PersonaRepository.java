@@ -5,6 +5,7 @@ import org.jdbi.v3.core.Jdbi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class PersonaRepository {
 
@@ -17,6 +18,7 @@ public class PersonaRepository {
     /**
      * Busca por nombre a parte
      */
+    //en caso de estar vacia se debe retornar una lista vacia y no un optional
     public List<Persona> buscarPorNombre(String nombreOParte) {
         return jdbi.withHandle(handle -> {
             var rs = handle
@@ -44,7 +46,7 @@ public class PersonaRepository {
      * - null si el id no se encuentra en la BD
      * - la instancia de Persona encontrada
      */
-    public Persona buscarId(Long id) {
+    public Optional<Persona> buscarId(Long id) {
         return jdbi.withHandle(handle -> {
 
             var rs = handle
@@ -52,10 +54,10 @@ public class PersonaRepository {
                     .bind(0, id).mapToMap(String.class).list();
 
             if (rs.size() == 0) {
-                return null;
+                return Optional.empty();
             }
 
-            return new Persona(rs.get(0).get("nombre"), rs.get(0).get("apellido"));
+            return Optional.of(new Persona(rs.get(0).get("nombre"), rs.get(0).get("apellido")));
 
         });
     }
