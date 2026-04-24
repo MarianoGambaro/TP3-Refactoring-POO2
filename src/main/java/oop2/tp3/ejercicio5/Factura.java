@@ -1,6 +1,7 @@
 package oop2.tp3.ejercicio5;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public record Factura(String nombreCliente, List<Actuacion> actuaciones) {
+public record Factura (String nombreCliente,List<Actuacion> actuaciones) {
 }
