@@ -9,11 +9,19 @@ public class Alquiler {
         this.diasAlquilados = diasAlquilados;
     }
 
-    public int diasAlquilados() {
-        return this.diasAlquilados;
+    double calcularMonto(){
+        return copia.libro().calcularMonto(diasAlquilados);
     }
 
-    public CopiaLibro copia() {
-        return this.copia;
+    int calcularPuntos(int puntos){
+        return copia.libro().calcularPuntos(puntos, this.diasAlquilados);
     }
+
+//    public int diasAlquilados() {
+//        return this.diasAlquilados;
+//    }
+
+//    public CopiaLibro copia() {
+//        return this.copia;
+//    }
 }

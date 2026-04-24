@@ -5,15 +5,19 @@ public class Libro {
     public static final int REGULARES = 0;
     public static final int NUEVO_LANZAMIENTO = 1;
     private String nombre;
-    private int codigoPrecio;
+    private TipoDeLibro tipoLibro;
 
-    public Libro(String nombre, int priceCode) {
+    public Libro(String nombre, TipoDeLibro tipoLibro) {
         this.nombre = nombre;
-        this.codigoPrecio = priceCode;
+        this.tipoLibro = tipoLibro;
     }
 
-    public int codigoPrecio() {
-        return codigoPrecio;
+    double calcularMonto(int dias){
+        return tipoLibro.calcularCosto(dias);
+    }
+
+    int calcularPuntos(int puntos, int diasAlquilados){
+        return tipoLibro.calcularPuntosExtra(puntos,diasAlquilados);
     }
 
     public String nombre() {

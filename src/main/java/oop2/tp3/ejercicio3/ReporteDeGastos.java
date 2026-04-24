@@ -1,51 +1,63 @@
 package oop2.tp3.ejercicio3;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
-enum TipoDeGasto {
-    CENA, DESAYUNO, ALQUILER_AUTO
-}
+//enum TipoDeGasto implements TipoGasto {
+//    CENA, DESAYUNO, ALQUILER_AUTO
+//}
 
-class Gasto {
-    TipoDeGasto tipoGasto;
-    int monto;
-}
+//class Gasto {
+//    TipoGasto tipoGasto;
+//}
 
 public class ReporteDeGastos {
-    public void imprimir(List<Gasto> gastos) {
-        int total = 0;
-        int gastosDeComida = 0;
+    private LocalDate fecha;
+    private List<TipoGasto> gastos;
 
-        System.out.println("Expenses " + LocalDate.now());
+    public ReporteDeGastos(){
+        this.fecha = LocalDate.now();
+        this.gastos = new ArrayList<>();
+    }
 
-        for (Gasto gasto : gastos) {
-            if (gasto.tipoGasto == TipoDeGasto.CENA || gasto.tipoGasto == TipoDeGasto.DESAYUNO) {
-                gastosDeComida += gasto.monto;
-            }
+    public void agregarGasto(TipoGasto gasto){
+        gastos.add(gasto);
+    }
 
-            String nombreGasto = "";
-            switch (gasto.tipoGasto) {
-                case CENA:
-                    nombreGasto = "Cena";
-                    break;
-                case DESAYUNO:
-                    nombreGasto = "Desayuno";
-                    break;
-                case ALQUILER_AUTO:
-                    nombreGasto = "Alquiler de Autos";
-                    break;
-            }
+    //metodo para poder testear
+    public double calcularTotalGastos(){
+        double total = 0;
+        for (TipoGasto gasto : gastos) {
+            total += gasto.calcularGasto();
+        }
+        return total;
+    }
+    //metodo para poder testear
+    public double calcularGastosComida(){
+        double gastosDeComida = 0;
+        for (TipoGasto gasto : gastos) {
+            gastosDeComida += gasto.siSosComidaSumate();
+        }
+        return gastosDeComida;
+    }
 
-            String marcaExcesoComidas = gasto.tipoGasto == TipoDeGasto.CENA && gasto.monto > 5000
-                    || gasto.tipoGasto == TipoDeGasto.DESAYUNO && gasto.monto > 1000 ? "X" : " ";
 
-            System.out.println(nombreGasto + "\t" + gasto.monto + "\t" + marcaExcesoComidas);
+    public void imprimir() {
+        double total = 0;
+        double gastosDeComida = 0;
+        System.out.println("Expenses " + fecha);
 
-            total += gasto.monto;
+        for (TipoGasto gasto : gastos) {
+            String nombreGasto = gasto.dameNombreDelGasto();
+            String marcaExcesoComidas = gasto.hayExceso() ? "X" : " ";
+            System.out.println(nombreGasto + "\t" + gasto.calcularGasto() + "\t" + marcaExcesoComidas);
+            gastosDeComida += gasto.siSosComidaSumate();
+            total += gasto.calcularGasto();
         }
 
         System.out.println("Gastos de comida: " + gastosDeComida);
         System.out.println("Total de gastos: " + total);
     }
+
 }
